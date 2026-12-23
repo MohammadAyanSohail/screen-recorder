@@ -1,0 +1,8 @@
+.cache/
+dist/
+app/
+bin/
+obj/
+.vs/
+*.user
+*.lnk

@@ -1,0 +1,35 @@
+<l:FloatingWindow x:Class="ScreenRec.NotesWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:ScreenRec"
+        Title="Speaker's notes" Width="560" Height="380" MinWidth="470" MinHeight="180" Background="#22262B">
+  <Border BorderBrush="#4A515A" BorderThickness="1">
+    <DockPanel>
+      <Border x:Name="Header" DockPanel.Dock="Top" Background="#2E343B" Padding="12,8" Cursor="SizeAll">
+        <DockPanel>
+          <Button x:Name="CloseBtn" DockPanel.Dock="Right" Style="{StaticResource Dark}" Content="Hide" Margin="0" AutomationProperties.AutomationId="NotesHide"/>
+          <TextBlock Foreground="White" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Text="Speaker's notes – drag here to move"/>
+        </DockPanel>
+      </Border>
+      <Border DockPanel.Dock="Bottom" Background="#2E343B" Padding="10,7">
+        <Grid>
+          <StackPanel Orientation="Horizontal" Margin="0,0,24,0">
+            <Button x:Name="ScrollBtn" Style="{StaticResource Dark}" Content="▶ Auto-scroll" Width="112" AutomationProperties.AutomationId="AutoScroll"/>
+            <Button x:Name="SlowerBtn" Style="{StaticResource Dark}" Content="Slower"/>
+            <Button x:Name="FasterBtn" Style="{StaticResource Dark}" Content="Faster" Margin="0,0,14,0"/>
+            <Button x:Name="SmallerBtn" Style="{StaticResource Dark}" Content="A−" AutomationProperties.Name="Smaller text"/>
+            <Button x:Name="BiggerBtn" Style="{StaticResource Dark}" Content="A+" AutomationProperties.Name="Bigger text" Margin="0,0,14,0"/>
+            <TextBlock Foreground="#C9CED4" FontSize="13" VerticalAlignment="Center" Text="See-through"/>
+            <Slider x:Name="Fade" Width="64" Minimum="0" Maximum="0.7" VerticalAlignment="Center" Margin="6,0,0,0" Focusable="False" AutomationProperties.Name="See-through"/>
+          </StackPanel>
+          <Thumb x:Name="Grip" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="20" Height="20" Cursor="SizeNWSE" Margin="0,0,-6,-3" Focusable="False">
+            <Thumb.Template><ControlTemplate><Grid Background="Transparent"><Path Stroke="#C9CED4" StrokeThickness="1.5" Data="M 18,5 L 5,18 M 18,11 L 11,18"/></Grid></ControlTemplate></Thumb.Template>
+          </Thumb>
+        </Grid>
+      </Border>
+      <Grid>
+        <TextBox x:Name="Editor" AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="Transparent"
+                 Foreground="White" CaretBrush="White" BorderThickness="0" Padding="14,10" FontSize="24" AutomationProperties.AutomationId="NotesEditor" AutomationProperties.Name="Notes"/>
+        <TextBlock x:Name="Hint" Text="Type or paste your notes here.&#x0a;Only you can see this window. It never appears in the recording." Foreground="#A3ABB4" FontSize="18" TextWrapping="Wrap" Margin="20,12" IsHitTestVisible="False"/>
+      </Grid>
+    </DockPanel>
+  </Border>
+</l:FloatingWindow>

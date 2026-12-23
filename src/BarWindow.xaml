@@ -1,0 +1,22 @@
+<l:FloatingWindow x:Class="ScreenRec.BarWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:ScreenRec"
+        Title="Recording controls" SizeToContent="WidthAndHeight" Background="#22262B">
+  <Border BorderBrush="#4A515A" BorderThickness="1" Padding="14,9">
+    <StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <StackPanel x:Name="Handle_" Orientation="Horizontal" Background="Transparent" Cursor="SizeAll">
+          <Ellipse x:Name="Dot" Width="12" Height="12" Fill="#E5484D" VerticalAlignment="Center"/>
+          <TextBlock x:Name="Status" Width="92" Margin="9,0,6,0" Foreground="White" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.AutomationId="Status"/>
+          <TextBlock x:Name="Clock" Width="62" Foreground="White" FontSize="16" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" AutomationProperties.AutomationId="Clock"/>
+          <Border Width="54" Height="7" Background="#444B54" VerticalAlignment="Center" Margin="0,0,16,0">
+            <Border x:Name="Level" Background="#4CC38A" HorizontalAlignment="Left" Width="0"/>
+          </Border>
+        </StackPanel>
+        <Button x:Name="PauseBtn" Style="{StaticResource Dark}" Content="Pause" Width="84" Padding="8,5" AutomationProperties.AutomationId="Pause"/>
+        <Button x:Name="StopBtn" Style="{StaticResource Dark}" Content="Stop" Background="{StaticResource Red}" Width="84" Padding="8,5" AutomationProperties.AutomationId="Stop"/>
+        <Button x:Name="NotesBtn" Style="{StaticResource Dark}" Content="Hide notes" Width="94" Padding="8,5" Margin="0" AutomationProperties.AutomationId="ToggleNotes"/>
+      </StackPanel>
+      <TextBlock x:Name="Warning" Visibility="Collapsed" Foreground="#FFC46B" FontSize="13" Margin="0,7,0,0" TextWrapping="Wrap" MaxWidth="500" HorizontalAlignment="Left"/>
+    </StackPanel>
+  </Border>
+</l:FloatingWindow>

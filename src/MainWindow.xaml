@@ -1,0 +1,49 @@
+<Window x:Class="ScreenRec.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Screen Recorder" Icon="app.ico" Width="470" SizeToContent="Height"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="White" Foreground="{StaticResource Ink}" FontSize="14">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="26,20,26,22">
+    <Border x:Name="PinTip" Visibility="Collapsed" Background="#E8F0FC" CornerRadius="6" Padding="14,12" Margin="0,0,0,18">
+      <StackPanel>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"><Run FontWeight="SemiBold">One step to keep this on your taskbar:</Run> right-click the Screen Recorder icon on the taskbar, then choose “Pin to taskbar”.</TextBlock>
+        <Button x:Name="PinDoneBtn" Content="Done" HorizontalAlignment="Left" Background="White"/>
+      </StackPanel>
+    </Border>
+    <TextBlock Text="Microphone" FontWeight="SemiBold" Margin="0,0,0,6"/>
+    <ComboBox x:Name="MicBox" Padding="8,6" AutomationProperties.Name="Microphone" AutomationProperties.AutomationId="MicBox"/>
+    <Border Height="8" Background="#E9ECEF" Margin="0,10,0,0" x:Name="LevelTrack"><Border x:Name="Level" Background="#2B9A66" HorizontalAlignment="Left" Width="0"/></Border>
+    <TextBlock x:Name="MicHint" Foreground="{StaticResource Muted}" Margin="0,6,0,0" TextWrapping="Wrap" MinHeight="38" Text="Say something. The green bar should move."/>
+
+    <StackPanel x:Name="ScreenPanel" Margin="0,10,0,0">
+      <TextBlock Text="Screen to record" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <ComboBox x:Name="ScreenBox" Padding="8,6" AutomationProperties.Name="Screen to record"/>
+    </StackPanel>
+
+    <TextBlock Text="Speaker's notes" FontWeight="SemiBold" Margin="0,12,0,6"/>
+    <StackPanel Orientation="Horizontal">
+      <Button x:Name="NotesBtn" Content="Hide notes" MinWidth="110" Margin="0,0,8,0" AutomationProperties.AutomationId="MainNotes"/>
+      <Button x:Name="OpenNotesBtn" Content="Open a text file…"/>
+    </StackPanel>
+
+    <TextBlock Text="Save recordings to" FontWeight="SemiBold" Margin="0,18,0,6"/>
+    <DockPanel>
+      <Button x:Name="FolderBtn" Content="Change…" DockPanel.Dock="Right"/>
+      <TextBlock x:Name="FolderText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Muted}" Margin="0,0,10,0"/>
+    </DockPanel>
+
+    <Button x:Name="RecordBtn" Content="Start recording" Background="{StaticResource Red}" Foreground="White" FontSize="18" FontWeight="SemiBold" Padding="12,12" Margin="0,24,0,0" AutomationProperties.AutomationId="Record"/>
+    <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="13"
+               Text="This window, your notes and the recording controls never appear in the video. While recording: Ctrl+Shift+F9 pauses, Ctrl+Shift+F10 stops, Ctrl+Shift+F11 shows or hides notes."/>
+
+    <Border x:Name="DonePanel" Visibility="Collapsed" Background="#EAF6EF" CornerRadius="6" Padding="14,12" Margin="0,18,0,0">
+      <StackPanel>
+        <TextBlock x:Name="DoneText" TextWrapping="Wrap" Margin="0,0,0,10" AutomationProperties.AutomationId="Done"/>
+        <StackPanel Orientation="Horizontal">
+          <Button x:Name="PlayBtn" Content="Watch it" Background="#2B7A54" Foreground="White" Margin="0,0,8,0"/>
+          <Button x:Name="ShowBtn" Content="Show in folder" Background="White"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+  </ScrollViewer>
+</Window>
